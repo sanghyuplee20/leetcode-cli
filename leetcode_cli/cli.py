@@ -37,7 +37,7 @@ def create(slug: str, output_dir: str):
     content = render(question)
 
     os.makedirs(output_dir, exist_ok=True)
-    filename = f"{question['questionId']}-{slug}.md"
+    filename = f"{question['title']}.md"
     filepath = os.path.join(output_dir, filename)
 
     if os.path.exists(filepath):
