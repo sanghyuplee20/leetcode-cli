@@ -1,3 +1,4 @@
+import os
 import requests
 
 GRAPHQL_URL = "https://leetcode.com/graphql"
@@ -27,7 +28,11 @@ HEADERS = {
 
 def fetch_problem(slug: str) -> dict:
     payload = {"query": QUERY, "variables": {"titleSlug": slug}}
-    response = requests.post(GRAPHQL_URL, json=payload, headers=HEADERS, timeout=15)
+    headers = HEADERS.copy()
+    session = os.environ.get("LEETCODE_SESSION")
+    if session:
+        headers["Cookie"] = f"LEETCODE_SESSION={session}"
+    response = requests.post(GRAPHQL_URL, json=payload, headers=headers, timeout=15)
     response.raise_for_status()
     data = response.json()
     question = data.get("data", {}).get("question")
